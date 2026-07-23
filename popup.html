@@ -1,0 +1,173 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>PowerBI Auto Refresher</title>
+    <style>
+      :root {
+        --bg: #17181c;
+        --panel: #1f2126;
+        --border: #2b2e35;
+        --text: #e8e9ec;
+        --muted: #8b8f98;
+        --accent: #f2c811; /* PowerBI yellow */
+        --accent-text: #17181c;
+        --danger: #e5484d;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        width: 280px;
+        margin: 0;
+        padding: 16px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+        font-size: 13px;
+      }
+      h1 {
+        font-size: 14px;
+        margin: 0 0 12px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      h1 .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--muted);
+        display: inline-block;
+      }
+      h1 .dot.on {
+        background: #2ecc71;
+        box-shadow: 0 0 6px #2ecc71;
+      }
+      label {
+        display: block;
+        color: var(--muted);
+        font-size: 11px;
+        margin: 10px 0 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+      input[type="text"],
+      input[type="number"],
+      select {
+        width: 100%;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 7px 8px;
+        border-radius: 6px;
+        font-size: 13px;
+      }
+      input:focus,
+      select:focus {
+        outline: 1px solid var(--accent);
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+      }
+      .row > div {
+        flex: 1;
+      }
+      .btn-row {
+        display: flex;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      button {
+        flex: 1;
+        padding: 9px 0;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      #startBtn {
+        background: var(--accent);
+        color: var(--accent-text);
+      }
+      #startBtn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+      #stopBtn {
+        background: var(--danger);
+        color: #fff;
+      }
+      #stopBtn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+      #status {
+        margin-top: 12px;
+        padding: 8px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      footer {
+        margin-top: 14px;
+        text-align: center;
+        border-top: 1px solid var(--border);
+        padding-top: 10px;
+      }
+      footer a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 11px;
+      }
+      footer a:hover {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <h1><span class="dot" id="statusDot"></span>PowerBI Auto Refresher</h1>
+
+    <div class="row">
+      <div>
+        <label for="intervalValue">Interval</label>
+        <input type="number" id="intervalValue" min="1" value="5" />
+      </div>
+      <div>
+        <label for="intervalUnit">Unit</label>
+        <select id="intervalUnit">
+          <option value="sec">Seconds</option>
+          <option value="min" selected>Minutes</option>
+          <option value="hour">Hours</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button id="startBtn">Start</button>
+      <button id="stopBtn" disabled>Stop</button>
+    </div>
+
+    <div id="status">
+      Idle. Set interval and press Start on your Power BI tab.
+    </div>
+
+    <footer>
+      <a
+        href="https://github.com/rahulps1000/powerbi-auto-refresher"
+        target="_blank"
+        id="ghLink"
+      >
+        ⭐ github.com/rahulps1000/powerbi-auto-refresher
+      </a>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
